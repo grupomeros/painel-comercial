@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comercial · Meros Aceleradora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#030503; --painel:#070b07; --borda:#163016; --linha:#1d2a1d;
+    --verde:#22e53f; --verde2:#2f9a3a; --texto:#f1f4f1; --sub:#9aa79a; --fraco:#5d6b5d;
+    --amarelo:#e0b75a; --vermelho:#e5484d;
+    --tit:"Archivo Black", "Arial Black", Impact, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--texto);font:14px/1.4 Inter,system-ui,sans-serif;min-height:100vh;padding:22px 28px 70px}
+  .tit{font-family:var(--tit);letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--texto)}
+  .tit em{font-style:normal;color:var(--verde)}
+  .num{font-family:var(--tit);letter-spacing:.01em}
+
+  header{display:flex;align-items:center;gap:28px;margin-bottom:18px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500}
+  .marca .logo{width:34px;height:34px;border:2px solid var(--verde);border-radius:50%;display:grid;place-items:center;color:var(--verde);font-family:var(--tit);font-size:15px}
+  .marca b{font-family:var(--tit);font-size:24px;letter-spacing:.12em;margin-left:14px}
+  .sep{width:1px;height:42px;background:var(--linha)}
+  .invest{display:flex;align-items:center;gap:14px}
+  .invest .valor{font-size:42px;line-height:1}
+  .invest .valor small{font-size:20px;color:var(--verde);margin-right:4px}
+  .invest .desc .tit{font-size:13px}
+  .invest .desc div+div{color:var(--sub);margin-top:4px}
+  .invest .desc span{color:var(--verde);font-weight:700}
+  .direita{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .toggle button{font-family:var(--tit);letter-spacing:.2em;font-size:11px;padding:11px 20px;border-radius:30px;border:1px solid var(--borda);background:transparent;color:var(--texto);cursor:pointer;margin-left:6px}
+  .toggle button.on{background:var(--verde);color:#021;border-color:var(--verde)}
+  .atual{color:var(--sub);font-size:12px;text-align:right;line-height:1.5}
+
+  .demo{background:#3a2a05;border:1px solid var(--amarelo);color:#ffe2a0;padding:9px 14px;border-radius:8px;margin-bottom:16px;font-size:13px}
+  .grid{display:grid;grid-template-columns:1.13fr 1fr;gap:22px}
+  @media (max-width:1150px){.grid{grid-template-columns:1fr}}
+  .painel{background:var(--painel);border:1px solid var(--borda);border-radius:14px;padding:22px 26px}
+
+  /* funil */
+  .funil{display:grid;grid-template-columns:1fr 220px;align-items:stretch;margin-top:18px}
+  .funil svg{width:100%;height:auto;display:block}
+  .custos{display:flex;flex-direction:column;justify-content:space-around;padding-left:18px}
+  .custos .c b{font-family:var(--tit);font-size:24px;display:block}
+  .custos .c span{font-size:10px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+  .conv{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:12px 0;margin-top:14px;flex-wrap:wrap}
+  .conv .rot{font-size:11px;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+  .conv .rot b{color:var(--verde);font-family:var(--tit);font-size:18px;margin-left:4px;letter-spacing:0}
+  .conv .nota{color:var(--fraco);font-size:11px}
+  .vazio{color:var(--amarelo);font-size:13px;margin-top:10px}
+
+  /* canais */
+  .canais{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+  @media (max-width:800px){.canais{grid-template-columns:repeat(2,1fr)}}
+  .canal{border:1px solid var(--borda);border-radius:10px;padding:14px 14px 16px;min-height:150px}
+  .canal .tit{font-size:10px;letter-spacing:.18em;min-height:28px}
+  .canal .q{margin-top:12px}
+  .canal .q b{font-family:var(--tit);font-size:30px;color:var(--verde)}
+  .canal .q span{color:var(--sub);font-weight:600;margin-left:4px;letter-spacing:.06em}
+  .canal .r{font-weight:700;margin-top:6px}
+  .canal .obs{font-size:11px;color:var(--sub);margin-top:4px}
+  .canal .obs.alerta{color:var(--amarelo)}
+
+  /* resposta */
+  .grande{text-align:center;margin-top:18px}
+  .grande .v{font-size:96px;line-height:1;color:var(--verde)}
+  .grande .v small{font-size:32px;color:var(--texto);margin-left:4px}
+  .grande .legenda{color:var(--sub);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
+  .vend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+  .card{border:1px solid var(--borda);border-radius:12px;padding:18px}
+  .card .topo{display:flex;align-items:center;gap:12px}
+  .avatar{width:50px;height:50px;border-radius:50%;border:2px solid var(--verde);display:grid;place-items:center;font-family:var(--tit);font-size:18px;color:var(--verde);background:#0d150d}
+  .card .nome{font-family:var(--tit);letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+  .card .tempo{font-size:54px;margin-top:10px;line-height:1.05}
+  .card .tempo small{font-size:20px;margin-left:3px}
+  .barra{height:12px;background:#151b15;border-radius:8px;margin:10px 0 12px;overflow:hidden}
+  .barra i{display:block;height:100%;border-radius:8px}
+  .card .conv2{font-weight:700;font-size:15px;padding-bottom:12px;border-bottom:1px solid var(--linha)}
+  .card .cmp{padding:10px 0;border-bottom:1px solid var(--linha);font-size:12px;color:var(--sub)}
+  .card .cmp b{font-size:14px;margin-right:6px}
+  .card .stats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--sub);margin-top:10px}
+  .card .stats b{color:var(--texto)}
+  .explica{color:var(--sub);font-size:12px;margin-top:18px;padding-bottom:16px;border-bottom:1px solid var(--linha)}
+  .explica b{color:var(--texto)}
+  .faixas{margin-top:26px}
+  .faixa{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:14px;margin-top:26px}
+  .faixa span{font-size:11px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
+  .faixa .trilho{height:20px;background:#121812;border-radius:6px;overflow:hidden}
+  .faixa .trilho i{display:block;height:100%;border-radius:6px;min-width:6px}
+  .faixa b{text-align:right;font-family:var(--tit);font-size:16px}
+
+
+  .toggle{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .toggle button{margin-left:0}
+  .datas{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:12px}
+  .datas input{background:#0b120b;color:var(--texto);border:1px solid var(--borda);border-radius:8px;padding:8px 10px;font:inherit;color-scheme:dark}
+  .resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+  .resumo div{border:1px solid var(--borda);border-radius:10px;padding:14px;text-align:center}
+  .resumo b{font-family:var(--tit);font-size:26px;display:block}
+  .resumo span{font-size:11px;color:var(--sub);letter-spacing:.06em}
+  .grande .cmp{margin-top:10px;font-size:13px;color:var(--sub)}
+  .grande .cmp b{margin-right:6px}
+
+  .camps{margin-top:22px}
+  .tabela{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+  .tabela th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:600;text-align:right;padding:10px 12px;border-bottom:1px solid var(--linha);white-space:nowrap}
+  .tabela th:first-child,.tabela td:first-child{text-align:left}
+  .tabela td{padding:12px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
+  .tabela tr.camp{cursor:pointer}
+  .tabela tr.camp:hover td{background:#0c140c}
+  .tabela tr.camp td:first-child{font-weight:700}
+  .tabela tr.ad td{background:#050805;color:#d6ddd6}
+  .tabela .nome{display:flex;align-items:center;gap:10px;white-space:normal;max-width:430px}
+  .tabela .seta{display:inline-block;width:14px;color:var(--verde);transition:transform .15s}
+  .tabela tr.aberta .seta{transform:rotate(90deg)}
+  .tabela img{width:44px;height:44px;border-radius:6px;object-fit:cover;background:#111;flex:none}
+  .tabela .semimg{width:44px;height:44px;border-radius:6px;background:#111;flex:none}
+  .badge{font-size:9px;letter-spacing:.12em;font-weight:700;padding:3px 7px;border-radius:20px;margin-left:6px;vertical-align:middle}
+  .badge.on{background:rgba(34,229,63,.15);color:var(--verde)}
+  .badge.off{background:#1a1f1a;color:var(--fraco)}
+  .tabela .destaque{color:var(--verde);font-weight:700}
+  .tabela tr.total td{font-weight:700;border-top:1px solid var(--borda)}
+  .rolagem{overflow-x:auto}
+  .aviso{color:var(--amarelo);font-size:12px;margin-top:12px}
+  .marca img{height:30px;display:block}
+  .rodape{position:fixed;left:0;right:0;bottom:0;background:var(--verde);color:#021;overflow:hidden;white-space:nowrap;padding:9px 0}
+  .rodape div{display:inline-block;font-family:var(--tit);font-size:11px;letter-spacing:.2em;text-transform:uppercase;animation:corre 60s linear infinite;padding-left:100%}
+  @keyframes corre{to{transform:translateX(-100%)}}
+  @media (prefers-reduced-motion:reduce){.rodape div{animation:none;padding-left:20px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="dados.js"></script>
+<script>
+const D = window.DADOS;
+const HOJE = new Date(D.gerado_em.slice(0,10) + "T12:00:00");
+const iso = d => d.toISOString().slice(0,10);
+const soma = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dias = (a, b) => Math.round((new Date(b+"T12:00:00") - new Date(a+"T12:00:00")) / 864e5) + 1;
+const ETAPAS = ["Leads","Qualificado (ICP)","Reunião agendada","Reunião realizada","Venda"];
+const CANAIS = ["Tráfego","Instagram","Indicação","Eventos","Sem canal"];
+
+let modo = "7";
+let pIni = iso(soma(HOJE,-29)), pFim = iso(HOJE);
+
+function periodo(){
+  if (modo === "7") return [iso(soma(HOJE,-6)), iso(HOJE)];
+  if (modo === "mes") return [iso(HOJE).slice(0,8) + "01", iso(HOJE)];
+  return pIni <= pFim ? [pIni, pFim] : [pFim, pIni];
+}
+
+const brl = v => v == null ? "—" : "R$ " + Math.round(v).toLocaleString("pt-BR");
+const data = s => { const [a,m,d] = s.split("-"); return `${d}/${m}`; };
+function tempo(min){
+  if (min == null) return ["—",""];
+  if (min < 60) return [Math.round(min).toLocaleString("pt-BR"), "min"];
+  return [(min/60).toLocaleString("pt-BR",{maximumFractionDigits:1}), "h"];
+}
+const tempoTxt = m => tempo(m).join(" ");
+const media = l => l.length ? l.reduce((s,x) => s + x, 0) / l.length : null;
+
+function calcular(ini, fim){
+  const L = D.leads.filter(l => l.d >= ini && l.d <= fim);
+  const gasto = D.gasto ? Object.entries(D.gasto).filter(([d]) => d >= ini && d <= fim).reduce((s,[,v]) => s + v, 0) : null;
+  const cont = [0,1,2,3,4].map(n => L.filter(l => l.nivel >= n).length);
+  const resp = L.filter(l => l.min != null).map(l => l.min);
+  const faixas = [0,0,0,0];
+  resp.forEach(m => faixas[m <= 5 ? 0 : m <= 30 ? 1 : m <= 120 ? 2 : 3]++);
+  const V = D.vendas.filter(v => v.d >= ini && v.d <= fim);
+  const canais = CANAIS.map(c => {
+    const vs = V.filter(v => (CANAIS.includes(v.canal) ? v.canal : "Sem canal") === c);
+    return {canal:c, vendas:vs.length, receita:vs.reduce((s,v) => s + v.valor, 0), sem_valor:vs.filter(v => !v.valor).length};
+  });
+  return {
+    gasto, dias: dias(ini, fim), cont, canais,
+    funil: cont.map((n,i) => ({etapa:ETAPAS[i], n, custo: gasto && n ? gasto / n : null})),
+    conversao: cont[0] ? 100 * cont[4] / cont[0] : null,
+    media: media(resp), respondidas: resp.length, sem_resposta: L.length - resp.length, faixas,
+    ate5: resp.filter(m => m <= 5).length, acima1h: resp.filter(m => m > 60).length,
+    fora: L.filter(l => l.fora).length,
+  };
+}
+
+function comparacao(atual, ant){
+  if (atual.media == null || ant.media == null) return `<span>sem período anterior para comparar</span>`;
+  const diff = atual.media - ant.media;
+  const relevante = Math.abs(diff) >= 5 && Math.abs(diff) >= .2 * Math.max(ant.media,1) && atual.respondidas >= 5 && ant.respondidas >= 5;
+  const txt = `contra ${tempoTxt(ant.media)} no período anterior`;
+  if (!relevante) return `<b style="color:var(--texto)">${diff > 0 ? "▲" : "▼"} ${tempoTxt(Math.abs(diff))}</b>${txt}`;
+  return diff > 0 ? `<b style="color:var(--vermelho)">▲ Piorou ${tempoTxt(diff)}</b>${txt}`
+                  : `<b style="color:var(--verde)">▼ Melhorou ${tempoTxt(-diff)}</b>${txt}`;
+}
+
+function funilSVG(f){
+  const cores = ["#f3f4f3","#a9c3a9","#5c745c","#2f9a3a","#22e53f"];
+  const texto = ["#061006","#061006","#061006","#ffffff","#ffffff"];
+  const W = 700, h = 104, g = 9, topo = 690, base = 230, passo = (topo - base) / 5;
+  let s = `<svg viewBox="0 0 ${W} ${5*h+4*g}" role="img" aria-label="Funil de vendas">`;
+  f.forEach((e,i) => {
+    const w1 = topo - passo*i, w2 = topo - passo*(i+1), y = i*(h+g), x1 = (W-w1)/2, x2 = (W-w2)/2;
+    s += `<polygon points="${x1},${y} ${x1+w1},${y} ${x2+w2},${y+h} ${x2},${y+h}" fill="${cores[i]}"/>`;
+    s += `<text x="${W/2}" y="${y+40}" text-anchor="middle" fill="${texto[i]}" font-family="Archivo Black, Arial Black" font-size="15" letter-spacing="2.5">${e.etapa.toUpperCase()}</text>`;
+    s += `<text x="${W/2}" y="${y+84}" text-anchor="middle" fill="${texto[i]}" font-family="Archivo Black, Arial Black" font-size="38">${e.n.toLocaleString("pt-BR")}</text>`;
+  });
+  return s + "</svg>";
+}
+
+
+let abertas = new Set();
+function campanhasHTML(ini, fim){
+  const M = D.meta;
+  if (!M) return `<section class="painel camps"><div class="tit">Campanhas e criativos</div><div class="aviso">Conecte o token do Meta Ads para ver as campanhas.</div></section>`;
+  // gasto e leads do Meta por anúncio no período
+  const porAd = {}, leadsDia = {};
+  M.diario.forEach(([d, ad, g, l]) => {
+    if (d < ini || d > fim) return;
+    const x = porAd[ad] || (porAd[ad] = {g:0, l:0}); x.g += g; x.l += l;
+    if (l) (leadsDia[d] || (leadsDia[d] = [])).push(ad);
+  });
+  // leads do Kommo: usa o anúncio informado pelo Meta; se não houver, e só um anúncio gerou lead naquele dia, atribui a ele
+  const kommo = {};
+  D.leads.filter(l => l.d >= ini && l.d <= fim).forEach(l => {
+    let ad = l.ad;
+    if (!ad && leadsDia[l.d] && new Set(leadsDia[l.d]).size === 1) ad = leadsDia[l.d][0];
+    if (!ad || !M.anuncios[ad]) return;
+    (kommo[ad] || (kommo[ad] = [])).push(l);
+  });
+  const metr = (g, l, ks) => {
+    const q = ks.filter(k => k.nivel >= 1).length, r = ks.filter(k => k.nivel >= 3).length, v = ks.filter(k => k.nivel >= 4).length;
+    return {g, l, q, r, v, cpl: l ? g/l : null, cpq: q ? g/q : null, cpr: r ? g/r : null, cac: v ? g/v : null};
+  };
+  const camps = {};
+  Object.entries(M.anuncios).forEach(([id, a]) => {
+    const x = porAd[id], ks = kommo[id] || [];
+    if (!x && !ks.length) return;
+    const c = camps[a.camp] || (camps[a.camp] = {id:a.camp, ads:[], g:0, l:0, ks:[]});
+    c.ads.push({id, a, ...metr(x ? x.g : 0, x ? x.l : 0, ks)});
+    c.g += x ? x.g : 0; c.l += x ? x.l : 0; c.ks.push(...ks);
+  });
+  Object.entries(M.campanhas).forEach(([id, c]) => { if (c.status === "ACTIVE" && !camps[id]) camps[id] = {id, ads:[], g:0, l:0, ks:[]}; });
+  const lista = Object.values(camps).map(c => ({...c, ...metr(c.g, c.l, c.ks), info: M.campanhas[c.id] || {nome:"?", status:""}}))
+    .sort((a,b) => (b.info.status === "ACTIVE") - (a.info.status === "ACTIVE") || b.g - a.g);
+  const tot = metr(lista.reduce((s,c) => s + c.g, 0), lista.reduce((s,c) => s + c.l, 0), lista.flatMap(c => c.ks));
+  const n = v => v.toLocaleString("pt-BR");
+  const cel = m => `<td>${brl(m.g)}</td><td>${n(m.l)}</td><td class="destaque">${n(m.q)}</td><td>${brl(m.cpl)}</td><td>${brl(m.cpq)}</td><td>${brl(m.cpr)}</td><td>${brl(m.cac)}</td>`;
+  const badge = s => s === "ACTIVE" ? `<span class="badge on">ATIVA</span>` : `<span class="badge off">PAUSADA</span>`;
+  let linhas = "";
+  lista.forEach(c => {
+    const ab = abertas.has(c.id);
+    linhas += `<tr class="camp ${ab ? "aberta" : ""}" data-c="${c.id}"><td><div class="nome"><span class="seta">▸</span>${c.info.nome}${badge(c.info.status)}</div></td>${cel(c)}</tr>`;
+    if (ab) c.ads.sort((a,b) => b.g - a.g).forEach(ad => {
+      linhas += `<tr class="ad"><td><div class="nome">${ad.a.thumb ? `<img src="${ad.a.thumb}" alt="" loading="lazy">` : `<span class="semimg"></span>`}${ad.a.nome}${badge(ad.a.status)}</div></td>${cel(ad)}</tr>`;
+    });
+  });
+  return `<section class="painel camps">
+    <div class="tit">Campanhas e criativos · ${data(ini)} a ${data(fim)}</div>
+    <div class="rolagem"><table class="tabela">
+      <thead><tr><th>Campanha / criativo</th><th>Investido</th><th>Leads</th><th>Qualificados</th><th>Custo / lead</th><th>Custo / qualificado</th><th>Custo / reunião</th><th>CAC</th></tr></thead>
+      <tbody>${linhas || `<tr><td colspan="8" style="color:var(--sub)">Nenhuma campanha com investimento neste período.</td></tr>`}
+      ${lista.length ? `<tr class="total"><td>Total</td>${cel(tot)}</tr>` : ""}</tbody>
+    </table></div>
+    <div class="nota" style="color:var(--fraco);font-size:11px;margin-top:10px">Clique na campanha para ver os criativos. Investido e leads vêm do Meta. Qualificados, reuniões e vendas vêm do Kommo (etapa ICP ou além, reunião realizada, venda ganha). CAC = investido ÷ vendas.</div>
+    ${M.permissao_leads ? "" : `<div class="aviso">Hoje o Kommo não diz de qual criativo veio cada lead. Quando só um criativo gerou lead no dia, o painel liga automaticamente. Para ligar sempre, falta liberar a permissão "leads_retrieval" no Meta.</div>`}
+  </section>`;
+}
+
+function render(){
+  const [ini, fim] = periodo();
+  const J = calcular(ini, fim);
+  const antFim = iso(soma(new Date(ini+"T12:00:00"), -1)), antIni = iso(soma(new Date(ini+"T12:00:00"), -J.dias));
+  const A = calcular(antIni, antFim);
+  const gerado = new Date(D.gerado_em);
+  const [gv, gu] = tempo(J.media);
+  const maxFaixa = Math.max(1, ...J.faixas);
+  const coresFaixa = ["var(--verde)","#5c745c","var(--amarelo)","var(--vermelho)"];
+  const nomesFaixa = ["Até 5 min (o alvo)","5 a 30 min","30 min a 2 h","Mais de 2 h"];
+  const rotulo = modo === "7" ? "últimos 7 dias" : modo === "mes" ? "este mês" : `${data(ini)} a ${data(fim)}`;
+
+  document.getElementById("app").innerHTML = `
+  ${D.demo ? `<div class="demo"><b>DEMONSTRAÇÃO:</b> números fictícios, só para ver o visual. Rode <code>python3 painel.py</code> para os dados reais.</div>` : ""}
+  <header>
+    <div class="marca"><img src="logo.png" alt="meros"><b>Comercial</b></div>
+    <div class="sep"></div>
+    <div class="invest">
+      <div class="valor num"><small>R$</small>${D.gasto == null ? "—" : Math.round(J.gasto).toLocaleString("pt-BR")}</div>
+      <div class="desc">
+        <div class="tit">Investido em tráfego · ${rotulo}</div>
+        <div>${D.gasto == null ? "conecte o token do Meta Ads para ver o investimento" : `média de <span>${brl(J.gasto / J.dias)}</span> por dia`}</div>
+      </div>
+    </div>
+    <div class="direita">
+      <div class="toggle">
+        ${[["7","7 dias"],["mes","Este mês"],["pers","Personalizado"]].map(([k,t]) => `<button class="${k===modo?"on":""}" data-m="${k}">${t}</button>`).join("")}
+        ${modo === "pers" ? `<div class="datas"><input type="date" id="dIni" value="${pIni}" min="${D.desde}" max="${iso(HOJE)}"> até <input type="date" id="dFim" value="${pFim}" min="${D.desde}" max="${iso(HOJE)}"></div>` : ""}
+      </div>
+      <div class="atual">atualizado ${gerado.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}, ${gerado.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}<br>período ${data(ini)} a ${data(fim)}</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="painel">
+      <div class="tit">Funil · <em>Tráfego pago</em> · ${rotulo}</div>
+      <div class="funil">
+        ${funilSVG(J.funil)}
+        <div class="custos">${J.funil.map(e => `<div class="c"><b>${brl(e.custo)}</b><span>custo / ${e.etapa}</span></div>`).join("")}</div>
+      </div>
+      ${J.cont[0] === 0 ? `<div class="vazio">Nenhum lead com a etiqueta [MRS] CONCESSIONÁRIAS entrou no funil Meros Aceleradora neste período.</div>` : ""}
+      <div class="conv">
+        <div class="rot">De lead a venda <b>${J.conversao == null ? "—" : J.conversao.toLocaleString("pt-BR",{maximumFractionDigits:1}) + "%"}</b></div>
+        <div class="nota">cada etapa inclui as de baixo · conta leads que entraram no período com a etiqueta do anúncio</div>
+      </div>
+
+      <div class="tit" style="margin-top:22px">Vendas por canal · ${rotulo}</div>
+      <div class="canais">
+        ${J.canais.map(c => `<div class="canal">
+          <div class="tit">${c.canal}</div>
+          <div class="q"><b>${c.vendas}</b><span>${c.vendas === 1 ? "venda" : "vendas"}</span></div>
+          <div class="r">${c.receita ? brl(c.receita) : (c.vendas ? "sem receita registrada" : "")}</div>
+          <div class="obs ${c.sem_valor ? "alerta" : ""}">${c.sem_valor ? `${c.sem_valor} de ${c.vendas} sem valor no card` : c.vendas ? "valor preenchido em todas" : "nenhuma venda no período"}</div>
+        </div>`).join("")}
+      </div>
+    </section>
+
+    <section class="painel">
+      <div class="tit">Tempo de primeira resposta · <em>${data(ini)} a ${data(fim)}</em></div>
+      <div class="grande">
+        <div class="v num" style="color:${J.media == null ? "var(--fraco)" : J.media <= 15 ? "var(--verde)" : J.media <= 60 ? "var(--texto)" : "var(--vermelho)"}">${gv}<small>${gu}</small></div>
+        <div class="legenda">média de ${J.respondidas} ${J.respondidas === 1 ? "lead respondido" : "leads respondidos"}</div>
+        <div class="cmp">${comparacao(J, A)}</div>
+      </div>
+      <div class="resumo">
+        <div><b style="color:var(--verde)">${J.ate5}</b><span>em até 5 min</span></div>
+        <div><b>${J.acima1h}</b><span>acima de 1 h</span></div>
+        <div><b>${J.fora}</b><span>chegaram fora do horário</span></div>
+        <div><b style="color:${J.sem_resposta ? "var(--vermelho)" : "var(--texto)"}">${J.sem_resposta}</b><span>sem resposta</span></div>
+      </div>
+
+      <div class="explica">Tempo contado só em <b>horário de expediente</b> (9h às 18h, seg a sex): lead que chega fora do horário só começa a contar às 9h do próximo dia útil. O relógio vai da entrada do lead no Kommo até a 1ª mensagem enviada ou ligação feita. A comparação é com o mesmo número de dias logo antes, e só ganha cor e a palavra <b>melhorou</b> ou <b>piorou</b> quando a diferença é grande o bastante para não ser sorte.</div>
+
+      <div class="tit" style="margin-top:22px">Como as respostas se distribuem</div>
+      <div class="faixas">
+        ${J.faixas.map((n,i) => `<div class="faixa"><span>${nomesFaixa[i]}</span><div class="trilho"><i style="width:${n ? n/maxFaixa*100 : 0}%;background:${coresFaixa[i]}"></i></div><b style="color:${i===3?"var(--vermelho)":i===2?"var(--amarelo)":"var(--texto)"}">${n}</b></div>`).join("")}
+      </div>
+    </section>
+  </div>
+
+  ${campanhasHTML(ini, fim)}
+
+  <div class="rodape"><div>
+    Dado de ${gerado.toLocaleDateString("pt-BR")} ${gerado.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} ·
+    Funil: leads do funil Meros Aceleradora com a etiqueta [MRS] Concessionárias (tráfego pago) ·
+    Qualificado = chegou na etapa ICP ou além ·
+    Tempo de resposta desconta o expediente: 9h-18h, seg a sex ·
+    Investimento: Meta Ads, mesmo período ·
+    Canal da venda: campo "Canal de aquisição" do Kommo
+  </div></div>`;
+
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { modo = b.dataset.m; render(); });
+  document.querySelectorAll("tr.camp").forEach(tr => tr.onclick = () => { const c = tr.dataset.c; abertas.has(c) ? abertas.delete(c) : abertas.add(c); render(); });
+  const di = document.getElementById("dIni"), df = document.getElementById("dFim");
+  if (di) { di.onchange = () => { pIni = di.value; render(); }; df.onchange = () => { pFim = df.value; render(); }; }
+}
+render();
+</script>
+</body>
+</html>
