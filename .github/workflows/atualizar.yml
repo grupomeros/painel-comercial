@@ -1,1 +1,51 @@
+name: Atualizar painel
+
+on:
+  schedule:
+    - cron: "7 * * * *"      # toda hora, aos 7 minutos
+  workflow_dispatch:          # bot√£o "Run workflow" para atualizar na hora
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: painel
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar dados no Kommo e no Meta
+        env:
+          KOMMO_SUBDOMINIO: ${{ secrets.KOMMO_SUBDOMINIO }}
+          KOMMO_TOKEN: ${{ secrets.KOMMO_TOKEN }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_CONTA: ${{ secrets.META_CONTA }}
+          META_FILTRO_CAMPANHA: ${{ secrets.META_FILTRO_CAMPANHA }}
+        run: python painel.py
+      - name: Montar o site
+        run: |
+          mkdir site
+          cp index.html logo.png dados.js robots.txt site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: publicar
+        uses: actions/deploy-pages@v4
+      # O GitHub desliga tarefas agendadas depois de 60 dias sem mudan√ßas; isto evita.
+      - uses: liskin/gh-workflow-keepalive@v1
 
