@@ -199,13 +199,19 @@ function comparacao(atual, ant){
 function funilSVG(f){
   const cores = ["#f3f4f3","#a9c3a9","#5c745c","#2f9a3a","#22e53f"];
   const texto = ["#061006","#061006","#061006","#ffffff","#ffffff"];
-  const W = 700, h = 104, g = 9, topo = 690, base = 230, passo = (topo - base) / 5;
+  const W = 700, h = 96, g = 44, topo = 690, base = 230, passo = (topo - base) / 5;
   let s = `<svg viewBox="0 0 ${W} ${5*h+4*g}" role="img" aria-label="Funil de vendas">`;
   f.forEach((e,i) => {
     const w1 = topo - passo*i, w2 = topo - passo*(i+1), y = i*(h+g), x1 = (W-w1)/2, x2 = (W-w2)/2;
+    if (i > 0) {  // taxa de conversão da fase anterior para esta
+      const ant = f[i-1].n, pct = ant ? (100 * e.n / ant).toLocaleString("pt-BR", {maximumFractionDigits:1}) + "%" : "—";
+      const yc = y - g/2;
+      s += `<rect x="${W/2-62}" y="${yc-15}" width="124" height="30" rx="15" fill="#0d1a0d" stroke="#22e53f" stroke-opacity=".45"/>`;
+      s += `<text x="${W/2}" y="${yc+6}" text-anchor="middle" fill="#22e53f" font-family="Archivo Black, Arial Black" font-size="16">▼ ${pct}</text>`;
+    }
     s += `<polygon points="${x1},${y} ${x1+w1},${y} ${x2+w2},${y+h} ${x2},${y+h}" fill="${cores[i]}"/>`;
-    s += `<text x="${W/2}" y="${y+40}" text-anchor="middle" fill="${texto[i]}" font-family="Archivo Black, Arial Black" font-size="15" letter-spacing="2.5">${e.etapa.toUpperCase()}</text>`;
-    s += `<text x="${W/2}" y="${y+84}" text-anchor="middle" fill="${texto[i]}" font-family="Archivo Black, Arial Black" font-size="38">${e.n.toLocaleString("pt-BR")}</text>`;
+    s += `<text x="${W/2}" y="${y+37}" text-anchor="middle" fill="${texto[i]}" font-family="Archivo Black, Arial Black" font-size="15" letter-spacing="2.5">${e.etapa.toUpperCase()}</text>`;
+    s += `<text x="${W/2}" y="${y+79}" text-anchor="middle" fill="${texto[i]}" font-family="Archivo Black, Arial Black" font-size="38">${e.n.toLocaleString("pt-BR")}</text>`;
   });
   return s + "</svg>";
 }
@@ -312,7 +318,7 @@ function render(){
       ${J.cont[0] === 0 ? `<div class="vazio">Nenhum lead com a etiqueta [MRS] CONCESSIONÁRIAS entrou no funil Meros Aceleradora neste período.</div>` : ""}
       <div class="conv">
         <div class="rot">De lead a venda <b>${J.conversao == null ? "—" : J.conversao.toLocaleString("pt-BR",{maximumFractionDigits:1}) + "%"}</b></div>
-        <div class="nota">cada etapa inclui as de baixo · conta leads que entraram no período com a etiqueta do anúncio</div>
+        <div class="nota">cada etapa inclui as de baixo · a % entre as fases é quantos avançaram da fase de cima para a de baixo · conta leads que entraram no período com a etiqueta do anúncio</div>
       </div>
 
       <div class="tit" style="margin-top:22px">Vendas por canal · ${rotulo}</div>
