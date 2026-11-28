@@ -127,6 +127,12 @@
   .rolagem{overflow-x:auto}
   .aviso{color:var(--amarelo);font-size:12px;margin-top:12px}
   .marca img{height:30px;display:block}
+
+  .total-vendas{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;padding:16px 20px;border:1px solid var(--verde);border-radius:12px;background:rgba(34,229,63,.06)}
+  .total-vendas .rot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+  .total-vendas .val{font-family:var(--tit);font-size:34px;color:var(--verde);line-height:1.1;margin-top:4px}
+  .total-vendas .lado{text-align:right;color:var(--sub);font-size:13px}
+  .total-vendas .lado b{color:var(--texto);font-size:18px;font-family:var(--tit)}
   .rodape{position:fixed;left:0;right:0;bottom:0;background:var(--verde);color:#021;overflow:hidden;white-space:nowrap;padding:9px 0}
   .rodape div{display:inline-block;font-family:var(--tit);font-size:11px;letter-spacing:.2em;text-transform:uppercase;animation:corre 60s linear infinite;padding-left:100%}
   @keyframes corre{to{transform:translateX(-100%)}}
@@ -322,6 +328,11 @@ function render(){
       </div>
 
       <div class="tit" style="margin-top:22px">Vendas por canal · ${rotulo}</div>
+      ${(() => { const tv = J.canais.reduce((s,c) => s + c.vendas, 0), tr = J.canais.reduce((s,c) => s + c.receita, 0), sv = J.canais.reduce((s,c) => s + c.sem_valor, 0);
+        return `<div class="total-vendas">
+          <div><div class="rot">Faturamento total · todas as origens</div><div class="val">${brl(tr)}</div></div>
+          <div class="lado"><b>${tv}</b> ${tv === 1 ? "venda" : "vendas"} no período${sv ? `<br><span style="color:var(--amarelo)">${sv} sem valor preenchido no card</span>` : ""}</div>
+        </div>`; })()}
       <div class="canais">
         ${J.canais.map(c => `<div class="canal">
           <div class="tit">${c.canal}</div>
