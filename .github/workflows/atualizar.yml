@@ -2,8 +2,8 @@ name: Atualizar painel
 
 on:
   schedule:
-    - cron: "7 * * * *"      # toda hora, aos 7 minutos
-  workflow_dispatch:          # bot√£o "Run workflow" para atualizar na hora
+    - cron: "*/20 * * * *"   # a cada 20 minutos
+  workflow_dispatch:          # botão "Run workflow" para atualizar na hora
   push:
     branches: [main]
 
@@ -46,6 +46,11 @@ jobs:
           path: site
       - id: publicar
         uses: actions/deploy-pages@v4
-      # O GitHub desliga tarefas agendadas depois de 60 dias sem mudan√ßas; isto evita.
+        continue-on-error: true
+      # Se o GitHub falhar ao publicar, espera e tenta de novo
+      - if: steps.publicar.outcome == 'failure'
+        run: sleep 60
+      - if: steps.publicar.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      # O GitHub desliga tarefas agendadas depois de 60 dias sem mudanças; isto evita.
       - uses: liskin/gh-workflow-keepalive@v1
-
